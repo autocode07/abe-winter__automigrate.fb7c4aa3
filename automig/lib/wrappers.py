@@ -70,22 +70,35 @@ class Column:
     return ' '.join(map(str, self.tokens))
 
 class CreateTable(WrappedStatement):
-  def __init__(self, stmt):
-    assert stmt.get_type() == 'CREATE'
-    super().__init__(stmt)
 
-  def columns(self):
-    decl = self.decl()
-    paren = next(
-      expr for expr in self.decl()
-      if isinstance(expr, sqlparse.sql.Parenthesis)
-    )
-    return list(map(Column, split_pun(paren)))
+    def __init__(self, stmt):
+        """TODO: Implement this function"""
+        assert stmt.get_type() == 'CREATE'
+        super().__init__(stmt)
 
-  @property
-  def unique(self):
-    "unique key -- in this case, ('create', name) because we only allow one create stmt per table"
-    return ('create', self.table)
+    def columns(self):
+        """TODO: Implement this function"""
+        # Get the parenthesis section containing column definitions
+        decl = self.decl()
+        # The parenthesis contains the column definitions
+        parenthesis = next(tok for tok in decl.tokens if isinstance(tok, sqlparse.sql.Parenthesis))
+        
+        # Split the tokens inside parenthesis by punctuation to get column groups
+        column_groups = split_pun(parenthesis.tokens[1:-1])  # exclude opening and closing parens
+        
+        # Convert each group to a Column object
+        columns = []
+        for group in column_groups:
+            if group:  # skip empty groups
+                columns.append(Column(group))
+        
+        return columns
+
+    @property
+    def unique(self):
+        """unique key -- in this case, ('create', name) because we only allow one create stmt per table"""
+        """TODO: Implement this function"""
+        return ('create', self.table)
 
 class CreateIndex(WrappedStatement):
   def __init__(self, stmt):
