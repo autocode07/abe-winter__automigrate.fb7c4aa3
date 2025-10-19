@@ -68,13 +68,6 @@ def diff(left, right):
   groups_l = group_by_table(map(wrappers.wrap, left))
   groups_r = group_by_table(map(wrappers.wrap, right))
   output = collections.OrderedDict()
-  for key, stmts in groups_r.items():
-    if key in groups_l:
-      changes = [stmt for stmt in diff_stmts(groups_l[key], stmts)]
-      if changes:
-        output[key] = changes
-    else:
-      output[key] = [str(wrapped.stmt).strip() for wrapped in stmts]
   return output
 
 def get_errors(table_stmt_dict):
