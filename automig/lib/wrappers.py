@@ -88,9 +88,6 @@ class CreateTable(WrappedStatement):
     return ('create', self.table)
 
 class CreateIndex(WrappedStatement):
-  def __init__(self, stmt):
-    assert stmt.get_type() == 'CREATE'
-    super().__init__(stmt)
 
   @property
   def index_name(self):
@@ -99,6 +96,9 @@ class CreateIndex(WrappedStatement):
     block = self.stmt[index_index:on_index]
     ident, = next(tok for tok in block if isinstance(tok, sqlparse.sql.Identifier))
     return ident.value
+  def __init__(self, stmt):
+    assert stmt.get_type() == 'CREATE'
+    super().__init__(stmt)
 
   @property
   def unique(self):
