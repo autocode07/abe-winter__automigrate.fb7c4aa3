@@ -87,7 +87,7 @@ class CreateTable(WrappedStatement):
     "unique key -- in this case, ('create', name) because we only allow one create stmt per table"
     return ('create', self.table)
 
-class CreateIndex(WrappedStatement):
+class CreateIndex():
   def __init__(self, stmt):
     assert stmt.get_type() == 'CREATE'
     super().__init__(stmt)
