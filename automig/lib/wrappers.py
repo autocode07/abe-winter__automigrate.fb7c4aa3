@@ -88,22 +88,22 @@ class CreateTable(WrappedStatement):
     return ('create', self.table)
 
 class CreateIndex(WrappedStatement):
-  def __init__(self, stmt):
-    assert stmt.get_type() == 'CREATE'
-    super().__init__(stmt)
 
-  @property
-  def index_name(self):
-    index_index = next(i for i, tok in enumerate(self.stmt) if tok.ttype and tok.ttype[-1] == 'Keyword' and tok.value == 'index')
-    on_index = next(i for i, tok in enumerate(self.stmt) if tok.ttype and tok.ttype[-1] == 'Keyword' and tok.value == 'on')
-    block = self.stmt[index_index:on_index]
-    ident, = next(tok for tok in block if isinstance(tok, sqlparse.sql.Identifier))
-    return ident.value
+    def __init__(self, stmt):
+        """TODO: Implement this function"""
+        assert stmt.get_type() == 'CREATE'
+        super().__init__(stmt)
 
-  @property
-  def unique(self):
-    "unique key -- in this case, ('create', name) because we only allow one create stmt per table"
-    return ('index', self.index_name)
+    @property
+    def index_name(self):
+        """TODO: Implement this function"""
+        return self.decl().get_name()
+
+    @property
+    def unique(self):
+        """unique key -- in this case, ('create', name) because we only allow one create stmt per table"""
+        """TODO: Implement this function"""
+        return ('index', self.index_name)
 
 def wrap(stmt):
   assert isinstance(stmt, sqlparse.sql.Statement)
